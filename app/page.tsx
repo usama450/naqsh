@@ -1,65 +1,96 @@
-import Image from "next/image";
+const PRODUCTS = [
+  {
+    slug: "void",
+    name: "NAQSH VOID HOODIE",
+    priceCad: 120,
+    image: "/hoodies/void.jpg",
+    keywords: "oversized • heavyweight • premium cotton",
+  },
+  {
+    slug: "ember",
+    name: "NAQSH EMBER HOODIE",
+    priceCad: 120,
+    image: "/hoodies/ember.jpg",
+    keywords: "street-lux • soft brushed • winter-ready",
+  },
+  {
+    slug: "shadow",
+    name: "NAQSH SHADOW HOODIE",
+    priceCad: 120,
+    image: "/hoodies/shadow.jpg",
+    keywords: "minimal • dark-tone • everyday essential",
+  },
+  {
+    slug: "origin",
+    name: "NAQSH ORIGIN HOODIE",
+    priceCad: 120,
+    image: "/hoodies/origin.jpg",
+    keywords: "signature drop • limited • crafted",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="grain">
+      <section className="hero">
+        <div>
+          <h1 className="hero-title">NAQSH</h1>
+          <p className="hero-sub">
+            An imprint of identity. Luxury streetwear crafted with intention.
+          </p>
+
+          <a href="#drop" className="hero-button">
+            SHOP THE DROP
+          </a>
+
+          <div className="hero-note">
+            Ships from Canada • Worldwide delivery available
+          </div>
+        </div>
+      </section>
+
+      <section id="drop" className="drop">
+        <div className="drop-head">
+          <h2 className="drop-title">THE DROP</h2>
+          <p className="drop-sub">Four hoodies. One identity.</p>
+        </div>
+
+        <div className="grid">
+          {PRODUCTS.map((p) => (
+            <a key={p.slug} href={`/product/${p.slug}`} className="card">
+              <div className="card-imgWrap">
+                <img className="card-img" src={p.image} alt={p.name} />
+              </div>
+
+              <div className="card-body">
+                <div className="card-title">{p.name}</div>
+                <div className="card-keywords">{p.keywords}</div>
+
+                <div className="card-priceRow">
+                  <div className="card-price">${p.priceCad} CAD</div>
+                  <div className="card-view">View</div>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="about" className="drop">
+        <div className="drop-head">
+          <h2 className="drop-title">ABOUT</h2>
+          <p className="drop-sub">
+            NAQSH is streetwear with luxury discipline—quiet, intentional, built to leave a mark.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section id="contact" className="drop">
+        <div className="drop-head">
+          <h2 className="drop-title">CONTACT</h2>
+          <p className="drop-sub">DM us on Instagram or email: your@email.com</p>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
